@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  name: jekyll-swiss
+  version: "1.0.0"
+  ruby_min: "3.3"
+
+package:
+  name: rb-jekyll-swiss
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: c299a855dca881fe868f21545c5489be50ddfbc0d54a80e8dbeb5a2ddc4888a3
+
+build:
+  number: 2
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/_layouts/category-post.html
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+
+about:
+  homepage: https://rubygems.org/gems/jekyll-swiss
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: A bold typographic theme for Jekyll, inspired by Swiss design.
+  documentation: https://www.rubydoc.info/gems/jekyll-swiss
+  repository: https://github.com/benbalter/jekyll-swiss
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
